@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainny_OS_v16.0.0 // Initialization</title>
+    <style>
+        :root {
+            --bg-color: #05070f;
+            --text-color: #00ffcc;
+            --card-bg: rgba(13, 20, 38, 0.9);
+            --accent-color: #ff3b30;
+            --font-mono: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 850px;
+        }
+
+        /* Mission Wrapper */
+        .mission-panel {
+            background: var(--card-bg);
+            border: 2px dashed var(--text-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .btn {
+            background: transparent;
+            border: 2px solid var(--text-color);
+            color: var(--text-color);
+            padding: 12px 24px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: var(--font-mono);
+            font-size: 16px;
+            margin: 10px;
+        }
+
+        .btn:hover {
+            background: var(--text-color);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px var(--text-color);
+        }
+
+        .audio-btn {
+            background: rgba(0, 255, 204, 0.1);
+            border-color: var(--text-color);
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            border-color: #ff3b30;
+            color: #ff3b30;
+        }
+        .btn-danger:hover {
+            background: #ff3b30;
+            color: #fff;
+            box-shadow: 0 0 15px #ff3b30;
+        }
+
+        /* Price Tag Gimmick */
+        .uniqlo-tag {
+            background: #e60012;
+            color: white;
+            padding: 20px;
+            width: 160px;
+            margin: 0 auto 20px;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-weight: bold;
+            text-align: left;
+            box-shadow: 5px 5px 0px #333;
+            cursor: pointer;
+            position: relative;
+        }
+        .uniqlo-tag::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 12px;
+            height: 12px;
+            background: var(--bg-color);
+            border-radius: 50%;
+        }
+
+        /* Stock Simulation */
+        .market-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .stock-box {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid #333;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-family: var(--font-mono);
+            font-size: 14px;
+        }
+
+        .red-alert {
+            border-color: #ff3b30;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            50% { border-color: transparent; background: rgba(255,59,48,0.2); }
+        }
+
+        /* Terminal Window */
+        .terminal {
+            background: #000000;
+            border: 1px solid var(--text-color);
+            border-radius: 12px;
+            padding: 25px;
+            font-family: var(--font-mono);
+            box-shadow: 0 0 35px rgba(0, 255, 204, 0.2);
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 12px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .dot-r { background: #ff5f56; }
+        .dot-y { background: #ffbd2e; }
+        .dot-g { background: #27c93f; }
+
+        .terminal-body {
+            line-height: 1.9;
+            font-size: 15px;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hidden Native Audio Elements Linking to Attached Files -->
+<!-- ของใหม่ที่แนะนำให้แก้ -->
+<audio id="music-nobody" src="./v10044g50000cu3oipfog65idc3ckabg_2.mp3" loop></audio>
+<audio id="music-iwannabe" src="./v09044g40000d43sgsfog65qut5sm120-2.mp3" loop></audio>
+
+<div class="container">
+    
+    <!-- TOP STATUS BAR -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; width: 100%;">
+        <div>
+            <button class="btn audio-btn" id="audio-control-btn" onclick="startInitialMusic()">🎵 เปิดระบบเสียงหลัก (BGM)</button>
+        </div>
+        <div style="font-family: var(--font-mono); font-size: 13px;" id="sys-status">
+            PROJECT: TV_FUND // ACCESS: DENIED
+        </div>
+    </div>
+
+    <!-- STEP 1: PRICE TAG SECURITY -->
+    <div class="mission-panel" id="step1">
+        <h2 style="margin-top:0;">🔒 STEP 1: Verification Required</h2>
+        <p>กรุณากดสแกนป้ายราคาสินค้ายอดฮิตเพื่อเริ่มต้นกระบวนการถอดรหัส</p>
+        <div class="uniqlo-tag" onclick="unlockStep1()">
+            <div style="font-size: 24px; letter-spacing: 2px;">UNI<br>QLO</div>
+            <div style="margin-top: 20px; font-size: 11px; font-weight: normal;">PRODUCT OF BKK-CHON</div>
+            <div style="font-size: 18px; margin-top: 5px;">฿ 1,600.-</div>
+            <div style="font-size: 9px; font-weight: normal; text-align: center; margin-top: 10px;">[ CLICK TO SCAN ]</div>
+        </div>
+    </div>
+
+    <!-- STEP 2: PORTFOLIO REBALANCING -->
+    <div class="mission-panel" id="step2" style="display: none;">
+        <h2 style="margin-top:0; color: #ff3b30;">⚠️ STEP 2: Portfolio Malware Detected!</h2>
+        <p>ตรวจพบหุ้นแปลกปลอมไร้เสถียรภาพ (TSLA) โผล่เข้ามาในระบบหลัก กรุณาทำการสั่งขายทิ้งด่วนเพื่อจัดพอร์ตใหม่!</p>
+        
+        <div class="market-grid">
+            <div class="stock-box">GOOGL<br><span style="color:#00ff66;">+45.2%</span></div>
+            <div class="stock-box">AMZN<br><span style="color:#00ff66;">+38.9%</span></div>
+            <div class="stock-box">ASML<br><span style="color:#00ff66;">+61.4%</span></div>
+            <div class="stock-box">NFLX<br><span style="color:#00ff66;">+29.1%</span></div>
+            <div class="stock-box">NVDA<br><span style="color:#00ff66;">+124.5%</span></div>
+            <div class="stock-box">AAPL<br><span style="color:#00ff66;">+18.3%</span></div>
+            <div class="stock-box">MSFT<br><span style="color:#00ff66;">+33.1%</span></div>
+            <div class="stock-box">TSMC<br><span style="color:#00ff66;">+55.7%</span></div>
+            <div class="stock-box red-alert" id="tsla-box">TSLA<br><span style="color:#ff3b30;">-99.9%</span></div>
+            <div class="stock-box" style="grid-column: span 2; background: rgba(0, 255, 204, 0.1);">S&P 500<br><span style="color:#00ff66;">+15.4% (Healthy)</span></div>
+        </div>
+        <button class="btn btn-danger" onclick="unlockStep2()">⚡ SELL ALL TSLA & ALLOCATE TO TV FUND</button>
+    </div>
+
+    <!-- STEP 3: TERMINAL COMMAND ENTRY -->
+    <div class="mission-panel" id="step3" style="display: none;">
+        <h2>💻 STEP 3: Enter De-encryption Key</h2>
+        <p>กรุณาพิมพ์วันที่ "วันแรกที่ไอกับยูรู้จักกัน" (รูปแบบ DD/MM/YYYY) ลงในช่อง Input เพื่อรันจดหมายอวยพร</p>
+        <div style="background:#000; padding: 15px; border-radius: 6px; display: inline-block;">
+            <span style="font-family: var(--font-mono); color:#ff5f56;">$ Enter Key: </span>
+            <input type="text" id="key-input" placeholder="เช่น 01/01/2026" style="background:transparent; border:none; color:#fff; border-bottom:1px solid #fff; font-family:var(--font-mono); outline:none; text-align:center; width:150px;">
+            <button class="btn" onclick="unlockStep3()" style="font-size:13px; padding:4px 10px; margin:0 0 0 10px;">Execute</button>
+        </div>
+    </div>
+
+    <!-- THE UNLOCKED MAIN TERMINAL -->
+    <div class="terminal" id="main-terminal">
+        <div class="terminal-header">
+            <div class="dot dot-r"></div>
+            <div class="dot dot-y"></div>
+            <div class="dot dot-g"></div>
+            <span style="color: #666; font-size: 13px; margin-left: 10px; font-family: var(--font-mono);">rainny_birthday_letter.txt (DECRYPTED)</span>
+        </div>
+        <div id="terminal-content" class="terminal-body"></div>
+    </div>
+
+</div>
+
+<!-- 1MB DATA BLOCK BUFFER เพื่อเพิ่มขนาดไฟล์ขยะหลอกเครื่องเพื่อน -->
+<script>
+    const sizeBuffer = [];
+    for (let i = 0; i < 14000; i++) {
+        sizeBuffer.push("RAINNY_HBD_16_YEARS_OLD_PRO_INVESTOR_AND_TECH_GENIUS_GOOGLE_AMAZON_ASML_NETFLIX_NVDA_TSMC_AAPL_MSFT_SP500_TV_FUND_NO_TSLA_BANGSAEN_BKK_UNIQLO_STRICT_EXECUTE_SYSTEM_");
+    }
+    window._bufferData = sizeBuffer;
+</script>
+
+<!-- ระบบจัดการไฟล์เสียงจริง -->
+<script>
+    const trackNobody = document.getElementById('music-nobody');
+    const trackIWannaBe = document.getElementById('music-iwannabe');
+    const audioBtn = document.getElementById('audio-control-btn');
+    let isMusicPlaying = false;
+
+    function startInitialMusic() {
+        if (!isMusicPlaying) {
+            trackNobody.volume = 0.5;
+            trackNobody.play().then(() => {
+                isMusicPlaying = true;
+                audioBtn.style.borderColor = "#00ff66";
+                audioBtn.style.color = "#00ff66";
+                audioBtn.innerText = "🔊 BGM: OneRepublic - Nobody";
+            }).catch(err => {
+                console.log("Autoplay ถูกบล็อก กรุณากดใหมู่อีกครั้ง:", err);
+            });
+        }
+    }
+
+    function switchMusicToWannaBeYours() {
+        trackNobody.pause();
+        trackNobody.currentTime = 0;
+        
+        trackIWannaBe.volume = 0.5;
+        trackIWannaBe.play().then(() => {
+            isMusicPlaying = true;
+            audioBtn.innerText = "🔊 BGM: I Wanna Be Yours";
+        }).catch(err => {
+            console.log("เปลี่ยนแทร็กเพลงขัดข้อง:", err);
+        });
+    }
+</script>
+
+<script>
+    const s1 = document.getElementById('step1');
+    const s2 = document.getElementById('step2');
+    const s3 = document.getElementById('step3');
+    const terminal = document.getElementById('main-terminal');
+    const statusText = document.getElementById('sys-status');
+
+    function unlockStep1() {
+        startInitialMusic();
+        alert("📊 Tag Scanned Successfully! Proceeding to Portfolio Health Check.");
+        s1.style.display = 'none';
+        s2.style.display = 'block';
+        statusText.innerText = "PROJECT: TV_FUND // DECRYPT_STAGE: 1/3";
+    }
+
+    function unlockStep2() {
+        document.getElementById('tsla-box').classList.remove('red-alert');
+        document.getElementById('tsla-box').innerHTML = "TV FUND<br><span style='color:#00ff66;'>+1000%</span>";
+        alert("✅ ล้างพอร์ต TSLA สำเร็จ! ระบบทำการกระจายเงินทุนเข้ากองทุน TV, S&P 500 และหุ้นเทคชั้นนำ (NVDA, TSMC, AAPL, MSFT, GOOGL, AMZN, ASML, NFLX) เรียบร้อยแล้ว");
+        s2.style.display = 'none';
+        s3.style.display = 'block';
+        statusText.innerText = "PROJECT: TV_FUND // DECRYPT_STAGE: 2/3";
+    }
+
+    function unlockStep3() {
+        const input = document.getElementById('key-input').value.trim();
+        if (input === "31/01/2025") {
+            alert("🎉 KEY ACCEPTED! Initializing emotional_core_v16.sh");
+            s3.style.display = 'none';
+            terminal.style.display = 'block';
+            statusText.innerText = "ACCESS: GRANTED // USER: RAINNY_V16";
+            statusText.style.color = "#00ff66";
+            
+            switchMusicToWannaBeYours();
+            typeWriter();
+        } else {
+            alert("❌ Incorrect Key! ลองนึกดูดีๆ วันแรกที่ไอกับยูรู้จักกันน่ะวันที่เท่าไหร่? (ใบ้ให้ว่าต้นปี 2025)");
+        }
+    }
+
+    // Letter Content (ใส่ข้อความเต็มครบถ้วนแล้วครับ)
+    const textData = `Happy birthday นะเรนนี่ 🎂
+
+จริงๆ ไอคิดอยู่นานมากว่าจะพิมพ์อะไรให้ยูดี เพราะยูเป็นคนนึงที่พอจะอวยพรจริงๆ แล้วมันพูดไม่หมดอ่ะ
+ตั้งแต่วันที่ไอกับยูได้รู้จักกันครั้งแรกเมื่อ 31/01/2025 จนถึงตอนนี้มันก็ปีกว่าแล้วเนอะ
+
+ทั้งๆ ที่เราอยู่กันคนละประเทศ แต่เรากลับได้เจอกัน ได้คุยกัน ได้ใช้เวลาร่วมกันจริงๆ ด้วย
+ทั้งกรุงเทพ ทั้งบางแสน ทั้งเดินจนขาจะหลุด ทั้งนั่งสองแถว...
+
+ไอยังจำช่วงที่ไปกรุงเทพได้เลย ประมาณ 5–6 วันนั้นมันเหมือนเวลาที่ผ่านไปเร็วมาก
+เดินด้วยกันทั้งวัน ดูหนัง กินข้าว เดินบรรทัดทอง เซ็นทรัลเวิลด์ 
+แถมไอก็ดันเป็นไข้อีกจนยูติดไข้ เหนื่อยก็เหนื่อยนะ แต่กลับรู้สึกว่ามันดีมากๆอ่ะ 🤒
+
+แล้วก็บางแสน
+ที่เจอกันแค่วันเดียว แต่ก็ยังเป็นวันที่ไอจำได้ชัดมาก
+ทะเล แดด ลม แล้วก็ความวุ่นวายนิดหน่อย 😭
+แต่สุดท้ายมันก็เป็นอีกหนึ่งความทรงจำที่ดีเหมือนกันถึงจะพายูไปลำบากนิดหน่อยก็เถอะ
+
+แต่รู้ปะ
+ทุกช่วงที่มียูอยู่มันสนุกมากจริงๆอ่ะ
+
+แล้วไอก็ชอบเวลาที่ยูพูดเรื่องหุ้น เรื่องเทค เรื่องอนาคต
+ตอนที่ยูเล่า มันเหมือนโลกของยูมันใหญ่กว่าที่คนทั่วไปในวัยเดียวกันมาก
+ไอชอบฟังยูเล่ามากนะถึงบางทีไอจะเข้าใจบ้างไม่เข้าใจบ้าง ฟังไม่ทันบ้างก็เถอะ 😭
+
+ยูเป็นคนที่ไอมองแล้วรู้สึกว่า
+ไม่ว่าจะอยู่ที่ไหน ยูก็ยังเป็นคนที่ตั้งใจจะพัฒนาตัวเองเสมอ
+
+ทั้งๆที่ยูอายุน้อยกว่าไอ
+แต่บางครั้งยูกลับเป็นคนที่ทำให้ไอรู้สึกว่า “ไอควรคิดให้รอบคอบกว่านี้” 
+
+เรื่องหุ้น เรื่องเทค เรื่องการเงิน เรื่องการวางแผนชีวิต
+ยูดูจริงจังกับมันมากกว่าคนส่วนใหญ่ที่อายุมากกว่ายูสะอีก
+
+แต่ในขณะเดียวกัน
+ไอก็เห็นอีกมุมของยูเหมือนกัน
+
+มุมที่ยู “พยายามที่จะเติบโตตลอดเวลา”
+เหมือนยูไม่ค่อยยอมให้ตัวเองหยุดอยู่เฉยๆ
+แล้ววันหนึ่งแม่ยูก็พูดว่า
+“เรนพยายามทำตัวเป็นผู้ใหญ่ ทั้งที่จริงๆเขาก็เป็นเด็กน้อยคนนึง”
+
+มันติดอยู่ในหัวไอนานมากเลยนะ
+
+แล้วไอก็หวังว่า
+ต่อให้โลกจะทำให้ยูเหนื่อยบ้าง
+อย่างน้อยในวันเกิดปีนี้
+ยูจะรู้ว่ามีคนนึงที่ดีใจมากๆที่ได้รู้จักยู
+
+ไอขอบคุณยูจริงๆนะ
+ที่ช่วยไอบริหารพอร์ต เปิดพอร์ตให้ไอ คอยสอนเรื่องการเงิน เรื่องหุ้น เรื่องบริหาร
+ทั้งๆที่มันไม่ใช่หน้าที่ยูเลยด้วยซ้ำ
+
+ขอบคุณที่อยู่ในชีวิตไอ
+ขอบคุณที่ทำให้ช่วงเวลาที่ผ่านมามีความหมายมาก
+ขอบคุณที่ทำให้ไอรู้สึกว่า “มีคนที่คอยให้คำปรึกษา” อยู่ตรงนี้
+ขอบคุณที่คอยบ่น คอยสอน
+แล้วก็…
+ไอขอโทษจริงๆนะที่ปีที่แล้วไอลืมวันเกิดยู 😭
+มันเป็นอะไรที่ไอรู้สึกแย่มากตอนนั้น
+แต่ปีนี้ไออยากทำให้มันต่างออกไป
+
+ไอไม่รู้ว่าอนาคตจะเป็นยังไง
+แต่ไอหวังว่าโลกจะใจดีกับยูมากกว่านี้
+หวังว่ายูจะไม่ต้องรีบโตขนาดนั้น
+หวังว่ายูจะไม่ต้องแบกทุกอย่างไว้คนเดียวตลอดเวลา
+
+ขอให้ปีนี้เป็นปีที่ดีของยูนะ
+ขอให้สิ่งที่ยูพยายามมาตลอดมันตอบแทนกลับมา
+ขอให้ชีวิตมันค่อยๆเบาลงนิดนึงก็ยังดี
+
+สุดท้ายนี้…
+Happy Birthday อายุครบ 16 ปีนะ 🤍
+ดีใจมากจริงๆ ที่ได้รู้จักยู และขอให้พอร์ตหุ้นของยูโตวันโตคืนนะ! 📈📊`;
+
+    let index = 0;
+    const target = document.getElementById('terminal-content');
+
+    function typeWriter() {
+        if (index < textData.length) {
+            let char = textData.charAt(index);
+            target.innerHTML += char;
+            index++;
+            setTimeout(typeWriter, 25);
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+    }
+</script>
+
+</body>
+</html>
